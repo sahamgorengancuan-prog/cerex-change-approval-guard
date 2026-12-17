@@ -1,0 +1,12 @@
+node_modules/
+.tools-node/
+.forge/
+.forge-home/
+.env
+.env.*
+*.log
+*.pid
+backup-before-judge-first-20261108/
+*.bak-*
+*.token
+.DS_Store

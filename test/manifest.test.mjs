@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {auditManifest} from '../scripts/manifest-audit.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+test('all Forge module references resolve',()=>assert.equal(auditManifest(root).valid,true));
+test('manifest remains read-only',()=>assert.deepEqual(auditManifest(root).issues,[]));
+test('one agent is declared',()=>assert.equal(auditManifest(root).agentCount,1));
+test('manifest carries a registered app id, not the placeholder',()=>assert.equal(auditManifest(root).registrationRequired,false));

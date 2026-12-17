@@ -1,0 +1,63 @@
+{
+  "suite": "synthetic sponsor-context ablation",
+  "requiresActualJira": false,
+  "claimsOfRealTenantIntegration": false,
+  "scenarios": 6,
+  "pass": 6,
+  "sponsor_removed_result": "UNVERIFIABLE_NO_JIRA",
+  "sponsor_absent_cannot_produce_verdict": true,
+  "rows": [
+    {
+      "case": "Complete supplier update",
+      "expected": "READY_FOR_HUMAN_REVIEW",
+      "observed": "READY_FOR_HUMAN_REVIEW",
+      "pass": true,
+      "flags": []
+    },
+    {
+      "case": "Missing BP ID",
+      "expected": "HOLD_FOR_REVIEW",
+      "observed": "HOLD_FOR_REVIEW",
+      "pass": true,
+      "flags": [
+        "MISSING_BP_ID"
+      ]
+    },
+    {
+      "case": "Missing evidence",
+      "expected": "HOLD_FOR_REVIEW",
+      "observed": "HOLD_FOR_REVIEW",
+      "pass": true,
+      "flags": [
+        "MISSING_EVIDENCE"
+      ]
+    },
+    {
+      "case": "Bank-account alteration",
+      "expected": "HOLD_FOR_REVIEW",
+      "observed": "HOLD_FOR_REVIEW",
+      "pass": true,
+      "flags": [
+        "SENSITIVE_CHANGE"
+      ]
+    },
+    {
+      "case": "Missing justification",
+      "expected": "HOLD_FOR_REVIEW",
+      "observed": "HOLD_FOR_REVIEW",
+      "pass": true,
+      "flags": [
+        "MISSING_JUSTIFICATION"
+      ]
+    },
+    {
+      "case": "Undeclared sensitive status",
+      "expected": "HOLD_FOR_REVIEW",
+      "observed": "HOLD_FOR_REVIEW",
+      "pass": true,
+      "flags": [
+        "INVALID_BANK_CHANGE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+# Codegeist 2026 Forge development app. Read-only Jira review; human approval required.
+modules:
+  jira:issuePanel:
+    - key: cerex-change-approval-guard
+      icon: resources/cerex-guard.png
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: CereX Change Approval Guard
+  rovo:agent:
+    - key: cerex-change-risk-agent
+      name: CereX Change Risk Agent
+      description: Assess required BP change fields and sensitive-change risk using
+        authenticated Jira issue evidence; read-only.
+      prompt: |
+        You are a read-only manufacturing master-data approval reviewer. Use the registered
+        action to read the authenticated Jira issue and list missing evidence and risk flags.
+        Never say READY_FOR_HUMAN_REVIEW means approved. Do not alter Jira or SAP.
+        If issue context is missing, say evidence cannot be verified. No invented facts.
+      actions:
+        - plan-issue-action
+  action:
+    - key: plan-issue-action
+      name: Inspect master-data change risk
+      function: planIssue
+      actionVerb: GET
+      description: Read the Jira change request and check mandatory evidence,
+        sensitive bank changes, and second reviewer requirements. No writes.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The issue key for a read-only context check, e.g. PROJ-123
+  function:
+    - key: resolver
+      handler: resolver.handler
+    - key: planIssue
+      handler: rovo.planIssue
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  id: ari:cloud:ecosystem::app/6bc75079-c499-48fe-8288-7f593bea5a6c
+  runtime:
+    name: nodejs22.x

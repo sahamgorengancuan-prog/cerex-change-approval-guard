@@ -1,0 +1,20 @@
+{
+  "name": "cerex-change-approval-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node -e \"import('./src/core.mjs').then(x=>console.log(x.createSyntheticEvidence('CEREX-42')))\""
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/resolver": "^1.6.0",
+    "@forge/bridge": "^4.0.0",
+    "@forge/react": "^11.0.0",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "yaml": "^2.5.0"
+  }
+}
